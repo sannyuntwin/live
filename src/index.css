@@ -1,0 +1,72 @@
+@import url("https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Space+Grotesk:wght@400;500;600&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body,
+  #root {
+    @apply min-h-screen bg-slate-950 font-body text-slate-100;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-slate-700/50 bg-panel/80 shadow-panel backdrop-blur-sm;
+  }
+
+  .status-dot {
+    @apply inline-block h-2.5 w-2.5 rounded-full;
+  }
+}
+
+@layer utilities {
+  .broadcast-bg {
+    background:
+      radial-gradient(circle at 20% 20%, rgba(24, 59, 89, 0.45) 0%, rgba(3, 7, 11, 0) 45%),
+      radial-gradient(circle at 85% 10%, rgba(15, 84, 67, 0.35) 0%, rgba(3, 7, 11, 0) 38%),
+      #03070c;
+  }
+
+  .grid-mask {
+    mask-image: radial-gradient(circle at center, black 42%, transparent 100%);
+  }
+
+  .live-pulse {
+    animation: livePulse 1.3s ease-in-out infinite;
+  }
+
+  .shimmer {
+    overflow: hidden;
+    position: relative;
+  }
+
+  .shimmer::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.1) 46%, transparent 72%);
+    transform: translateX(-100%);
+    animation: shimmerMove 1.25s linear infinite;
+  }
+}
+
+@keyframes livePulse {
+  0%,
+  100% {
+    transform: scale(0.82);
+    opacity: 0.75;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmerMove {
+  to {
+    transform: translateX(100%);
+  }
+}
